@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f0f3ee;
+  --color-text: #142820;
+  --color-muted: #66756d;
+  --color-accent: #176b50;
+  --color-accent-hover: #125640;
+  --color-teal: #0d9488;
+  --color-border: #e1e8e3;
+}
+
+.dark {
+  --color-bg: #0c1411;
+  --color-surface: #121e1a;
+  --color-surface-subtle: #182722;
+  --color-text: #edf3ef;
+  --color-muted: #93a69c;
+  --color-accent: #229a73;
+  --color-accent-hover: #1c805f;
+  --color-teal: #14b8a6;
+  --color-border: #22352e;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px !important;
+}

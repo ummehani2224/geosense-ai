@@ -1,0 +1,24 @@
+{
+  "experiment_name": "geosense_no2_downscaling_delhi_ncr",
+  "pollutant": "NO2",
+  "target_unit": "ug/m3",
+  "satellite_unit": "mol/m2",
+  "primary_grid_resolution_m": 500,
+  "experimental_grid_resolution_m": 100,
+  "experimental_100m_min_r2": 0.25,
+  "random_seed": 42,
+  "validation": {
+    "spatial": "GroupKFold(by=station_id, max_splits=5)",
+    "temporal": "Chronological 80/20 holdout (strictly causal)",
+    "uncertainty": "Quantile Gradient Boosting (q10, q90 -> 80% interval)"
+  },
+  "models": [
+    "climatology_baseline",
+    "satellite_only_linear",
+    "idw_surface_baseline",
+    "random_forest",
+    "xgboost",
+    "lightgbm"
+  ],
+  "forecast_horizons_hours": [24, 48, 72]
+}

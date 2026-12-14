@@ -1,0 +1,5 @@
+station_id,station_name,latitude,longitude,pollutant,measurement_timestamp,concentration,unit,quality_status,data_source
+DEMO-CPCB-01,Mandir Marg Sample,28.6364,77.2011,NO2,2026-11-15T06:00:00Z,52.4,ug/m3,synthetic_demo,GeoSense Sample CSV
+DEMO-CPCB-01,Mandir Marg Sample,28.6364,77.2011,NO2,2026-11-15T12:00:00Z,41.8,ug/m3,synthetic_demo,GeoSense Sample CSV
+DEMO-CPCB-02,Shadipur Sample,28.6515,77.1473,NO2,2026-11-15T06:00:00Z,61.2,ug/m3,synthetic_demo,GeoSense Sample CSV
+DEMO-CPCB-02,Shadipur Sample,28.6515,77.1473,NO2,2026-11-15T12:00:00Z,47.5,ug/m3,synthetic_demo,GeoSense Sample CSV

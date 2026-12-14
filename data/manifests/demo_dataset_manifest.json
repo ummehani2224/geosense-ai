@@ -1,0 +1,18 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-12-13T19:38:16.381971+00:00",
+  "provenance": "demonstration_synthetic",
+  "notice": "This sample dataset is explicitly synthetic for local development and offline testing when external API keys (GEE, OpenAQ, CDS) or authorized CPCB CSV exports are not yet supplied.",
+  "regions": [
+    "Delhi NCR",
+    "Bhopal"
+  ],
+  "counts": {
+    "cities_created": 0,
+    "stations_created": 0,
+    "observations_created": 972,
+    "weather_observations_created": 0,
+    "weather_forecasts_created": 0,
+    "satellite_assets_created": 0
+  }
+}

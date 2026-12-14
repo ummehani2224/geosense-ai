@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q1",
+    "question": "What are the WHO 2021 24-hour and annual guideline limits for NO2 and PM2.5?",
+    "jurisdiction": "Global",
+    "category": "aqi_standards",
+    "expected_doc_keywords": ["WHO Global Air Quality Guidelines"],
+    "expected_answer_terms": ["25", "10", "15", "5"]
+  },
+  {
+    "id": "q2",
+    "question": "What are the official CPCB National Air Quality Index categories and data sufficiency rules?",
+    "jurisdiction": "India",
+    "category": "aqi_standards",
+    "expected_doc_keywords": ["CPCB National Air Quality Index"],
+    "expected_answer_terms": ["three", "PM2.5", "PM10", "Severe"]
+  },
+  {
+    "id": "q3",
+    "question": "What are India NAAQS 24-hour standards for NO2 and PM10 under NCAP?",
+    "jurisdiction": "India",
+    "category": "government_policy",
+    "expected_doc_keywords": ["National Ambient Air Quality Standards"],
+    "expected_answer_terms": ["80", "100", "NCAP"]
+  },
+  {
+    "id": "q4",
+    "question": "What emergency measures apply under CAQM GRAP Stage III Severe in Delhi NCR?",
+    "jurisdiction": "Delhi NCR",
+    "category": "government_policy",
+    "expected_doc_keywords": ["CAQM Graded Response Action Plan"],
+    "expected_answer_terms": ["Stage III", "401", "Delhi"]
+  },
+  {
+    "id": "q5",
+    "question": "What is the physical difference between Sentinel-5P TROPOMI tropospheric NO2 column density and ground-level surface NO2?",
+    "jurisdiction": "Global",
+    "category": "satellite_documentation",
+    "expected_doc_keywords": ["Sentinel-5P TROPOMI"],
+    "expected_answer_terms": ["mol/m", "3.5", "boundary layer"]
+  },
+  {
+    "id": "q6",
+    "question": "Which masks and indoor air quality steps are recommended during Very Poor or Severe air pollution?",
+    "jurisdiction": "Global",
+    "category": "health_guidance",
+    "expected_doc_keywords": ["Public Health Exposure Guidance"],
+    "expected_answer_terms": ["N95", "HEPA", "emergency"]
+  }
+]
