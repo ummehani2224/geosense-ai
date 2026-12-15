@@ -75,8 +75,8 @@ export const GovernmentIntelligencePage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-accent" /> Government Environmental Intelligence
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-accent shrink-0" /> Government Environmental Intelligence
           </h1>
           <p className="mt-1 text-xs text-muted">
             Jurisdiction-aware pollution hotspot prioritization, monitoring coverage gaps, and tiered municipal
@@ -163,7 +163,7 @@ export const GovernmentIntelligencePage: React.FC = () => {
               ) : (
                 <div className="space-y-2 text-xs">
                   {analysis.priority_hotspots.slice(0, 5).map((hs, idx) => (
-                    <div key={idx} className="rounded-md border border-border bg-surface-subtle/50 p-2.5">
+                    <div key={idx} className="rounded-md border border-border bg-surface-subtle/50 p-2.5 break-words">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-ink">Hotspot Cluster #{idx + 1}</span>
                         <span className="font-mono text-ink">{String(hs.intensity_ug_m3)} µg/m³</span>

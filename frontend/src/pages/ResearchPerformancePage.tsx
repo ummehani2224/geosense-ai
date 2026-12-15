@@ -49,12 +49,12 @@ export const ResearchPerformancePage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">Research & Model Performance</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">Research & Model Performance</h1>
           <p className="mt-1 text-xs text-muted">
             Actual persisted evaluation artifacts: baselines, ensemble regressors, spatial GroupKFold CV, temporal holdout, residuals, and SHAP.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => trainMutation.mutate()} disabled={trainMutation.isPending}>
             <Play className="h-3.5 w-3.5" /> Train Validation Suite
           </Button>
@@ -150,7 +150,7 @@ export const ResearchPerformancePage: React.FC = () => {
 
           {/* Diagnostic Charts: Actual vs Predicted, Residual Distribution, SHAP */}
           <div className="grid gap-5 lg:grid-cols-3">
-            <Card className="p-4">
+            <Card className="p-4 min-w-0">
               <h3 className="font-display text-sm font-semibold text-ink mb-2">Actual vs. Predicted (µg/m³)</h3>
               {m?.scatter_samples && m.scatter_samples.length > 0 ? (
                 <div className="h-60 w-full">

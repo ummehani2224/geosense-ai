@@ -111,7 +111,7 @@ export const GeospatialExplorerPage: React.FC = () => {
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left Layer & Search Control Drawer */}
-        <Card className="p-4 lg:col-span-3 space-y-5 h-fit">
+        <Card className="p-4 lg:col-span-3 space-y-5 h-fit order-2 lg:order-1">
           <div>
             <label htmlFor="gis-search" className="text-xs font-semibold text-ink block mb-1.5">
               Search City or Station
@@ -272,7 +272,7 @@ export const GeospatialExplorerPage: React.FC = () => {
         </Card>
 
         {/* Main Interactive Map & Location Inspector */}
-        <div className="lg:col-span-9 space-y-4">
+        <div className="lg:col-span-9 space-y-4 order-1 lg:order-2 min-w-0">
           <MapCanvas
             city={activeCity}
             stations={stations}
@@ -287,16 +287,16 @@ export const GeospatialExplorerPage: React.FC = () => {
               setSelectedStation(st);
               setClickedSample(null);
             }}
-            heightClass="h-[560px]"
+            heightClass="h-[340px] sm:h-[440px] lg:h-[560px]"
           />
 
           {/* Inspector Bar */}
           <Card className="p-4">
             {selectedStation ? (
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-accent" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <MapPin className="h-4 w-4 text-accent shrink-0" />
                     <h3 className="text-sm font-semibold text-ink">{selectedStation.name}</h3>
                     <StatusPill status="available" label={`Ground Station (${selectedStation.provider})`} />
                   </div>
@@ -305,7 +305,7 @@ export const GeospatialExplorerPage: React.FC = () => {
                     ID: {selectedStation.external_id}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <p className="text-xs text-muted">Latest Recorded {pollutant}</p>
                   <p className="font-display text-xl font-semibold text-ink tabular-nums">
                     {selectedStation.latest_no2_ug_m3 != null ? `${selectedStation.latest_no2_ug_m3} µg/m³` : 'Unavailable'}
@@ -314,9 +314,9 @@ export const GeospatialExplorerPage: React.FC = () => {
               </div>
             ) : clickedCoords ? (
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-teal" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <MapPin className="h-4 w-4 text-teal shrink-0" />
                     <h3 className="text-sm font-semibold text-ink">
                       Sampled Grid Coordinate ({clickedCoords[1].toFixed(4)}°N, {clickedCoords[0].toFixed(4)}°E)
                     </h3>
@@ -327,7 +327,7 @@ export const GeospatialExplorerPage: React.FC = () => {
                       'Run a downscaling job in the Downscaling Laboratory to sample 500 m estimates.'}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <p className="text-xs text-muted">Estimated Surface NO₂</p>
                   <p className="font-display text-xl font-semibold text-ink tabular-nums">
                     {clickedSample?.estimated_no2_ug_m3 != null

@@ -76,7 +76,7 @@ export const AdminSettingsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">Administration & System Health</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">Administration & System Health</h1>
           <p className="mt-1 text-xs text-muted">
             Provider configuration validation (secrets never exposed), CPCB CSV ingestion, job queue history, cache, and RBAC user management.
           </p>
@@ -94,13 +94,13 @@ export const AdminSettingsPage: React.FC = () => {
 
       {/* Provider Configuration Matrix */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card className="p-5 space-y-3">
+        <Card className="p-4 sm:p-5 space-y-3">
           <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
             <Shield className="h-4 w-4 text-accent" /> External Provider & Service Status
           </h2>
           <div className="divide-y divide-border text-xs">
             {Object.entries(configStatus?.services || {}).map(([name, info]) => (
-              <div key={name} className="py-2 flex items-center justify-between gap-3">
+              <div key={name} className="py-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-medium text-ink capitalize">{name.replace(/_/g, ' ')}</p>
                   {info.missing_fields.length > 0 && (
@@ -116,13 +116,13 @@ export const AdminSettingsPage: React.FC = () => {
         </Card>
 
         {/* CPCB CSV Import & Provider Sync */}
-        <Card className="p-5 space-y-4">
+        <Card className="p-4 sm:p-5 space-y-4">
           <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
             <Upload className="h-4 w-4 text-accent" /> Authorized CPCB CSV Importer
           </h2>
-          <p className="text-xs text-muted leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed break-words">
             Upload manually exported CPCB ground station CSV files with columns:{' '}
-            <code className="font-mono">
+            <code className="font-mono break-all">
               station_id, station_name, latitude, longitude, pollutant, measurement_timestamp, concentration, unit
             </code>
             .
@@ -133,7 +133,7 @@ export const AdminSettingsPage: React.FC = () => {
               accept=".csv"
               aria-label="Select CPCB CSV file"
               onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-              className="text-xs text-muted file:mr-3 file:rounded-md file:border file:border-border file:bg-surface-subtle file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-ink"
+              className="w-full sm:w-auto max-w-full text-xs text-muted file:mr-3 file:rounded-md file:border file:border-border file:bg-surface-subtle file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-ink"
             />
             <Button
               size="sm"

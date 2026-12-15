@@ -84,7 +84,7 @@ export const ReportsAlertsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-ink">Reports & Environmental Alerts</h1>
+        <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">Reports & Environmental Alerts</h1>
         <p className="mt-1 text-xs text-muted">
           Generate audit-ready PDF, CSV, GeoJSON, and GeoTIFF exports with model provenance, and manage concentration threshold alerts.
         </p>
@@ -98,7 +98,7 @@ export const ReportsAlertsPage: React.FC = () => {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Report Generator & Archive */}
-        <Card className="p-5 space-y-4">
+        <Card className="p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
               <FileText className="h-4 w-4 text-accent" /> Environmental Report Generator
@@ -106,7 +106,7 @@ export const ReportsAlertsPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-end gap-3">
-            <div className="flex-1 min-w-[180px]">
+            <div className="w-full sm:flex-1 sm:min-w-[180px]">
               <label htmlFor="report-format" className="block text-xs font-medium text-ink mb-1">
                 Export Format
               </label>
@@ -133,7 +133,7 @@ export const ReportsAlertsPage: React.FC = () => {
             {reports.length > 0 ? (
               <ul className="divide-y divide-border text-xs">
                 {reports.map((rep) => (
-                  <li key={rep.id} className="py-2.5 flex items-center justify-between gap-2">
+                  <li key={rep.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="font-medium text-ink">
                         {rep.city_name || `City #${rep.city_id}`} · {rep.report_type.replace(/_/g, ' ').toUpperCase()}
@@ -161,8 +161,8 @@ export const ReportsAlertsPage: React.FC = () => {
         </Card>
 
         {/* Alerts Configuration & History */}
-        <Card className="p-5 space-y-4">
-          <div className="flex items-center justify-between">
+        <Card className="p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
               <Bell className="h-4 w-4 text-accent" /> Threshold Alerts
             </h2>
@@ -172,7 +172,7 @@ export const ReportsAlertsPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-end gap-3">
-            <div className="flex-1 min-w-[160px]">
+            <div className="w-full sm:flex-1 sm:min-w-[160px]">
               <label htmlFor="alert-threshold" className="block text-xs font-medium text-ink mb-1">
                 {pollutant} Threshold (µg/m³)
               </label>
@@ -267,7 +267,7 @@ export const ReportsAlertsPage: React.FC = () => {
         </div>
 
         {notifPrefs && (
-          <div className="grid gap-3 md:grid-cols-4 text-xs">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 text-xs">
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -316,7 +316,7 @@ export const ReportsAlertsPage: React.FC = () => {
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {envAlerts!.items.map((item) => (
                 <div key={item.id} className="rounded-md border border-border bg-surface-subtle/50 p-2.5 text-xs">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-ink">{item.title}</p>
                     <StatusPill status={item.severity === 'high' ? 'critical' : 'demo'} label={item.alert_type.replace(/_/g, ' ')} />
                   </div>

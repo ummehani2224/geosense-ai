@@ -72,9 +72,9 @@ export const LandingPage: React.FC = () => {
     <div className="min-h-screen bg-bg text-ink">
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 py-2">
           <BrandLogo />
-          <nav className="hidden md:flex items-center gap-7 text-sm text-muted" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm text-muted" aria-label="Primary navigation">
             <a href="#platform" className="hover:text-ink transition-colors">
               Platform
             </a>
@@ -91,15 +91,17 @@ export const LandingPage: React.FC = () => {
               About
             </a>
           </nav>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link to="/login">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className="px-2.5 sm:px-3">
                 Sign in
               </Button>
             </Link>
             <Link to="/app/overview">
-              <Button size="sm">
-                Explore Platform <ArrowRight className="h-3.5 w-3.5" />
+              <Button size="sm" className="px-2.5 sm:px-3">
+                <span className="hidden sm:inline">Explore Platform</span>
+                <span className="sm:hidden">Explore</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
           </div>
@@ -107,34 +109,34 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-24">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1 text-xs font-medium text-accent">
-              <Radar className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] sm:text-xs font-medium text-accent">
+              <Radar className="h-3.5 w-3.5 shrink-0" />
               <span>Inspired by ISRO SIH1734 · Satellite Air Quality Downscaling</span>
             </div>
-            <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
+            <h1 className="mt-4 sm:mt-5 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-ink leading-[1.12] lg:leading-[1.08]">
               See pollution beyond the visible.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-muted">
               GeoSense AI transforms coarse satellite atmospheric column observations into calibrated
-              500-metre ground-level NO₂ concentration estimates, 72-hour pollution forecasts, and
-              quantified environmental risk intelligence.
+              500-metre ground-level NO₂ concentration estimates, 10-day AQI forecasts, and
+              multi-agent environmental risk intelligence.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/app/overview">
-                <Button size="lg">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/app/overview" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto">
                   Explore Platform <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <a href="#technology">
-                <Button variant="secondary" size="lg">
+              <a href="#technology" className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" className="w-full sm:w-auto">
                   View Technology
                 </Button>
               </a>
@@ -153,17 +155,17 @@ export const LandingPage: React.FC = () => {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="lg:col-span-6"
           >
-            <Card className="overflow-hidden p-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border text-xs">
+            <Card className="overflow-hidden p-3 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-1 pb-3 border-b border-border text-xs">
                 <span className="font-medium text-ink">
-                  Interactive Spatial Downscaling Preview (Conceptual Illustration)
+                  Interactive Spatial Downscaling Preview
                 </span>
-                <span className="text-muted tabular-nums">500 m AI Grid vs. Coarse TROPOMI</span>
+                <span className="text-muted tabular-nums text-[11px]">500 m AI Grid vs. TROPOMI</span>
               </div>
 
-              <div className="relative mt-3 h-72 w-full overflow-hidden rounded-md border border-border bg-[#EBF2EE]">
+              <div className="relative mt-3 h-56 sm:h-72 w-full overflow-hidden rounded-md border border-border bg-[#EBF2EE]">
                 {/* Right layer: Fine 500m grid visual */}
-                <svg viewBox="0 0 600 320" className="h-full w-full" aria-label="Fine 500 metre estimated grid illustration">
+                <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-label="Fine 500 metre estimated grid illustration">
                   <defs>
                     <pattern id="fineGrid" width="12" height="12" patternUnits="userSpaceOnUse">
                       <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#142820" strokeOpacity="0.08" strokeWidth="0.7" />
@@ -201,12 +203,12 @@ export const LandingPage: React.FC = () => {
                   ))}
                 </svg>
 
-                {/* Left clipped layer: Coarse satellite grid visual */}
+                {/* Left clipped layer: Coarse satellite grid visual (responsive clip-path for all screen widths) */}
                 <div
                   className="absolute inset-0 overflow-hidden"
-                  style={{ width: `${sliderPct}%`, borderRight: '2px solid #142820' }}
+                  style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
                 >
-                  <svg viewBox="0 0 600 320" className="h-72 w-[600px] max-w-none" aria-label="Coarse satellite column grid illustration">
+                  <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-label="Coarse satellite column grid illustration">
                     <rect width="600" height="320" fill="#E6EEF2" />
                     {[0, 1, 2, 3, 4, 5, 6, 7].map((col) =>
                       [0, 1, 2, 3].map((row) => {
@@ -232,12 +234,16 @@ export const LandingPage: React.FC = () => {
                     )}
                   </svg>
                 </div>
+                <div
+                  className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#142820]"
+                  style={{ left: `${sliderPct}%` }}
+                />
 
-                <span className="absolute left-3 top-3 rounded bg-surface/95 px-2 py-1 text-[11px] font-medium text-ink shadow-sm border border-border">
-                  Sentinel-5P Column (mol/m²) · ~3.5×5.5 km native
+                <span className="absolute left-2 sm:left-3 top-2 sm:top-3 rounded bg-surface/95 px-1.5 sm:px-2 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-ink shadow-sm border border-border">
+                  Sentinel-5P (mol/m²) · ~3.5×5.5 km
                 </span>
-                <span className="absolute right-3 bottom-3 rounded bg-surface/95 px-2 py-1 text-[11px] font-medium text-accent shadow-sm border border-border">
-                  AI Surface Estimate (µg/m³) · 500 m grid
+                <span className="absolute right-2 sm:right-3 bottom-2 sm:bottom-3 rounded bg-surface/95 px-1.5 sm:px-2 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-accent shadow-sm border border-border">
+                  AI Surface (µg/m³) · 500 m
                 </span>
               </div>
 
@@ -266,11 +272,11 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Platform Capabilities */}
-      <section id="platform" className="border-t border-border bg-surface py-20">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="platform" className="border-t border-border bg-surface py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">Platform Capabilities</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-ink">
               End-to-end geospatial and atmospheric machine learning
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -294,11 +300,11 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Technology & Downscaling Methodology */}
-      <section id="technology" className="border-t border-border py-20">
-        <div className="mx-auto max-w-6xl px-6 grid gap-10 lg:grid-cols-12">
+      <section id="technology" className="border-t border-border py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">Spatial Downscaling</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-ink">
               Why physical covariates matter more than naive interpolation
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -342,12 +348,12 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Data Sources */}
-      <section id="data-sources" className="border-t border-border bg-surface py-20">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="data-sources" className="border-t border-border bg-surface py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">Provenance & Attribution</p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-ink">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-ink">
                 Open scientific Earth observation & ground data
               </h2>
             </div>
@@ -373,8 +379,8 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* About & Footer */}
-      <footer id="about" className="border-t border-border bg-bg py-12">
-        <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <footer id="about" className="border-t border-border bg-bg py-10 sm:py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <BrandLogo />
             <p className="mt-2 max-w-md text-xs text-muted leading-relaxed">

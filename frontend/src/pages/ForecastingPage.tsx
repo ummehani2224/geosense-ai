@@ -167,8 +167,8 @@ export const ForecastingPage: React.FC = () => {
       {/* Header & Controls */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-semibold text-ink">10-Day AQI Forecast Intelligence</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">10-Day AQI Forecast Intelligence</h1>
             {forecast?.is_demonstration_data && <StatusPill status="demo" label="Synthetic Demo Data" />}
           </div>
           <p className="mt-1 text-xs text-muted">
@@ -210,13 +210,13 @@ export const ForecastingPage: React.FC = () => {
             ))}
           </select>
 
-          <div className="inline-flex rounded-md border border-border bg-surface-subtle p-0.5 text-xs">
+          <div className="inline-flex max-w-full overflow-x-auto rounded-md border border-border bg-surface-subtle p-0.5 text-xs">
             {HORIZON_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setHorizon(opt.value)}
-                className={`rounded px-2 py-1 font-medium transition-colors ${
+                className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors ${
                   horizon === opt.value ? 'bg-accent text-white' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -246,7 +246,7 @@ export const ForecastingPage: React.FC = () => {
       )}
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <SkeletonBlock className="h-28" />
           <SkeletonBlock className="h-28" />
           <SkeletonBlock className="h-28" />
@@ -400,7 +400,7 @@ export const ForecastingPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="h-80 w-full">
+              <div className="h-64 sm:h-80 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={combinedSeries} margin={{ top: 10, right: 16, left: -8, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -501,9 +501,9 @@ export const ForecastingPage: React.FC = () => {
 
           {/* 10 Daily Forecast Cards */}
           <div>
-            <div className="mb-2.5 flex items-center justify-between">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-accent" /> Daily Forecast Outlook (Click any day for interpretation)
+                <Calendar className="h-4 w-4 text-accent shrink-0" /> Daily Forecast Outlook (Click any day for interpretation)
               </h2>
               <span className="text-[11px] text-muted">
                 Model Confidence: {forecast.summary?.confidence_label || 'Validated'}
@@ -582,7 +582,7 @@ export const ForecastingPage: React.FC = () => {
                     {activeDay.upper_bound} {activeDay.unit}])
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link to="/app/health">
                     <Button size="sm" variant="secondary">
                       Personal Exposure Guidance

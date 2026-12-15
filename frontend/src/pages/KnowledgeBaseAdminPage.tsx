@@ -114,15 +114,15 @@ export const KnowledgeBaseAdminPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-accent" /> RAG Knowledge Base Administration
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-accent shrink-0" /> RAG Knowledge Base Administration
           </h1>
           <p className="mt-1 text-xs text-muted">
             Manage verified environmental documents indexed in ChromaDB + BM25 hybrid retrieval with SSRF, upload
             validation, duplicate detection, and prompt-injection safeguards.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {docsData && (
             <StatusPill
               status="available"
@@ -151,7 +151,7 @@ export const KnowledgeBaseAdminPage: React.FC = () => {
         <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-1.5">
           <Upload className="h-4 w-4 text-accent" /> Ingest Document (PDF / TXT / Markdown or Approved Public URL)
         </h2>
-        <div className="grid gap-3 md:grid-cols-3 text-xs">
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 text-xs">
           <input
             type="text"
             placeholder="Document Title (optional for MD)"
@@ -206,7 +206,7 @@ export const KnowledgeBaseAdminPage: React.FC = () => {
             type="file"
             accept=".pdf,.txt,.md,.markdown"
             onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
-            className="text-xs text-muted"
+            className="w-full sm:w-auto max-w-full text-xs text-muted"
           />
           <Button
             size="sm"
@@ -290,12 +290,12 @@ export const KnowledgeBaseAdminPage: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Test retrieval query..."
-            className="h-8 flex-1 min-w-[240px] rounded-md border border-border bg-surface px-2.5 text-ink"
+            className="h-8 w-full sm:flex-1 sm:min-w-[220px] min-w-0 rounded-md border border-border bg-surface px-2.5 text-ink"
           />
           <select
             value={searchCategory}
             onChange={(e) => setSearchCategory(e.target.value)}
-            className="h-8 rounded-md border border-border bg-surface px-2 text-ink"
+            className="h-8 w-full sm:w-auto rounded-md border border-border bg-surface px-2 text-ink"
           >
             <option value="">All Categories</option>
             {CATEGORIES.map((c) => (
@@ -309,7 +309,7 @@ export const KnowledgeBaseAdminPage: React.FC = () => {
             value={searchJurisdiction}
             onChange={(e) => setSearchJurisdiction(e.target.value)}
             placeholder="Jurisdiction filter"
-            className="h-8 w-36 rounded-md border border-border bg-surface px-2.5 text-ink"
+            className="h-8 w-full sm:w-36 rounded-md border border-border bg-surface px-2.5 text-ink"
           />
           <Button size="sm" disabled={searchMutation.isPending} onClick={() => searchMutation.mutate()}>
             <Search className="h-3.5 w-3.5" /> Test Search

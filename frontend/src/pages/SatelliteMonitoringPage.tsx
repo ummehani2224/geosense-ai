@@ -23,15 +23,15 @@ export const SatelliteMonitoringPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <Satellite className="h-5 w-5 text-accent" /> Satellite Monitoring (Sentinel-5P TROPOMI)
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <Satellite className="h-5 w-5 text-accent shrink-0" /> Satellite Monitoring (Sentinel-5P TROPOMI)
           </h1>
           <p className="mt-1 text-xs text-muted">
             Tropospheric NO₂ vertical column density (mol/m², ~3.5 × 5.5 km native sensor footprint) kept physically
             distinct from ground-level surface concentrations (µg/m³).
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link to="/app/explorer">
             <Button size="sm" variant="secondary">
               Inspect on GIS Map

@@ -98,7 +98,7 @@ export const OverviewDashboardPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">
             {summary?.city_name || activeCity?.name || 'Regional'} Environmental Overview
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -121,7 +121,7 @@ export const OverviewDashboardPage: React.FC = () => {
             />
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link to="/app/downscaling">
             <Button variant="secondary" size="sm">
               Downscaling Lab <ArrowUpRight className="h-3.5 w-3.5" />
@@ -191,8 +191,8 @@ export const OverviewDashboardPage: React.FC = () => {
 
       {/* Map + Trend Chart */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <Card className="p-4 lg:col-span-7">
-          <div className="mb-3 flex items-center justify-between">
+        <Card className="p-4 lg:col-span-7 min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-sm font-semibold text-ink">
                 Spatial Pollution Map — {activeCity?.name || 'Region'}
@@ -210,12 +210,12 @@ export const OverviewDashboardPage: React.FC = () => {
             stations={stations}
             hotspots={hotspots}
             rasterTileUrl={latestPred?.tile_url_template ? resolveTileUrl(latestPred.tile_url_template) : null}
-            heightClass="h-[340px]"
+            heightClass="h-[260px] sm:h-[320px] lg:h-[340px]"
           />
         </Card>
 
-        <Card className="p-4 lg:col-span-5 flex flex-col">
-          <div className="mb-3 flex items-center justify-between">
+        <Card className="p-4 lg:col-span-5 flex flex-col min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-sm font-semibold text-ink">
                 Historical Surface {pollutant} Trend
@@ -223,11 +223,11 @@ export const OverviewDashboardPage: React.FC = () => {
               <p className="text-xs text-muted">Station-aggregated mean & peak (µg/m³)</p>
             </div>
             <Link to="/app/forecasting" className="text-xs font-medium text-accent hover:underline">
-              72h forecast
+              10-day forecast
             </Link>
           </div>
           {chartData.length > 0 ? (
-            <div className="h-[340px] w-full">
+            <div className="h-[260px] sm:h-[320px] lg:h-[340px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />

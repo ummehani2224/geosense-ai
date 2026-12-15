@@ -27,10 +27,17 @@
 }
 
 @layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     font-family: 'Inter', system-ui, sans-serif;
     background-color: var(--color-bg);
     color: var(--color-text);
+    -webkit-text-size-adjust: 100%;
   }
 
   h1,

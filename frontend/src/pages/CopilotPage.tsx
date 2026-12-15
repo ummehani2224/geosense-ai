@@ -146,15 +146,15 @@ export const CopilotPage: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <Bot className="h-5 w-5 text-accent" /> GeoSense Copilot (RAG & Forecast Intelligence)
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <Bot className="h-5 w-5 text-accent shrink-0" /> GeoSense Copilot (RAG & Forecast Intelligence)
           </h1>
           <p className="mt-1 text-xs text-muted">
             Query-routed assistant grounded in persisted observations, validated 10-day ML forecasts, PostGIS hotspots,
             and ChromaDB + BM25 verified environmental documents.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <StatusPill
             status={groqState}
             label={groqState === 'configured' ? 'Groq LLM Configured' : 'AI Synthesis Unavailable (No Key)'}
@@ -180,7 +180,7 @@ export const CopilotPage: React.FC = () => {
 
       <div className="grid gap-4 lg:grid-cols-4">
         {/* Conversation History Sidebar */}
-        <Card className="p-3 lg:col-span-1 flex flex-col h-[580px]">
+        <Card className="p-3 lg:col-span-1 flex flex-col h-auto max-h-52 lg:h-[580px] lg:max-h-none">
           <Button
             size="sm"
             variant="secondary"
@@ -213,8 +213,8 @@ export const CopilotPage: React.FC = () => {
         </Card>
 
         {/* Main Chat Pane */}
-        <Card className="lg:col-span-3 flex flex-col h-[580px]">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <Card className="lg:col-span-3 flex flex-col h-[68vh] min-h-[420px] lg:h-[580px] min-w-0">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
             {messages.length === 0 ? (
               <div className="py-6 text-center space-y-4">
                 <p className="text-sm font-medium text-ink">
@@ -237,7 +237,7 @@ export const CopilotPage: React.FC = () => {
               messages.map((m, idx) => (
                 <div key={idx} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
-                    className={`max-w-[88%] rounded-lg px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[92%] sm:max-w-[85%] rounded-lg px-3.5 sm:px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap break-words ${
                       m.role === 'user'
                         ? 'bg-accent text-white'
                         : 'border border-border bg-surface-subtle/60 text-ink'
@@ -305,9 +305,9 @@ export const CopilotPage: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about 10-day AQI, highest pollution day, precautions, WHO/CPCB standards, or action plans..."
-                className="h-9 flex-1 rounded-md border border-border bg-surface px-3 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
+                className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
-              <Button type="submit" size="sm" disabled={sendMutation.isPending || !input.trim()}>
+              <Button type="submit" size="sm" className="shrink-0" disabled={sendMutation.isPending || !input.trim()}>
                 <Send className="h-3.5 w-3.5" /> {sendMutation.isPending ? 'Routing...' : 'Send'}
               </Button>
             </div>

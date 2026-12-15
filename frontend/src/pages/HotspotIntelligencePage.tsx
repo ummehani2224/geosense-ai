@@ -45,7 +45,7 @@ export const HotspotIntelligencePage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">Hotspot & Anomaly Intelligence</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">Hotspot & Anomaly Intelligence</h1>
           <p className="mt-1 text-xs text-muted">
             UTM-projected DBSCAN spatial clustering and Isolation Forest anomaly detection on fine-grid NO₂ surfaces.
           </p>
@@ -88,14 +88,14 @@ export const HotspotIntelligencePage: React.FC = () => {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <Card className="p-4 lg:col-span-7">
+        <Card className="p-4 lg:col-span-7 min-w-0">
           <h2 className="font-display text-sm font-semibold text-ink mb-3">Hotspot Risk Map</h2>
           <MapCanvas
             city={activeCity}
             stations={stations}
             hotspots={hotspots}
             rasterTileUrl={latestPred?.tile_url_template ? resolveTileUrl(latestPred.tile_url_template) : null}
-            heightClass="h-[420px]"
+            heightClass="h-[300px] sm:h-[380px] lg:h-[420px]"
           />
         </Card>
 
@@ -111,11 +111,11 @@ export const HotspotIntelligencePage: React.FC = () => {
                     <span className="font-semibold text-ink">Cluster #{idx + 1}</span>
                     <StatusPill status={h.severity} />
                   </div>
-                  <div className="flex justify-between text-muted tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-1 text-muted tabular-nums">
                     <span>Mean intensity: <strong className="text-ink">{h.intensity} µg/m³</strong></span>
                     <span>Persistence: <strong className="text-ink">{Math.round(h.persistence * 100)}%</strong></span>
                   </div>
-                  <div className="flex justify-between text-muted tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-1 text-muted tabular-nums">
                     <span>Area: {h.area_km2 ?? '—'} km²</span>
                     <span>
                       Centroid: {h.centroid ? `${h.centroid[1].toFixed(3)}°N, ${h.centroid[0].toFixed(3)}°E` : '—'}

@@ -114,15 +114,15 @@ export const PersonalHealthAdvisorPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <HeartPulse className="h-5 w-5 text-accent" /> Personal Health Advisor
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <HeartPulse className="h-5 w-5 text-accent shrink-0" /> Personal Health Advisor
           </h1>
           <p className="mt-1 text-xs text-muted">
             Evidence-based pollution exposure precautions, 10-day outdoor activity awareness, indoor air guidance, and
             individual emission reduction steps.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {advisory?.data_freshness && (
             <StatusPill status="available" label={`Obs: ${new Date(advisory.data_freshness).toLocaleDateString()}`} />
           )}
@@ -159,7 +159,7 @@ export const PersonalHealthAdvisorPage: React.FC = () => {
               Sensitive disclosures are encrypted at rest and never shared in identifiable form with external LLMs.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {prefs?.configured && (
               <Button
                 size="sm"
@@ -182,7 +182,7 @@ export const PersonalHealthAdvisorPage: React.FC = () => {
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-4 text-xs">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
           <div>
             <label className="block font-medium text-muted mb-1" htmlFor="health-age">
               Age Group
@@ -350,7 +350,7 @@ export const PersonalHealthAdvisorPage: React.FC = () => {
                 page to unlock daily exposure precaution cards.
               </p>
             ) : (
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                 {advisory.daily_precautions.map((day) => (
                   <div
                     key={day.valid_date}

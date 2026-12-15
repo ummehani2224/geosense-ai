@@ -119,7 +119,7 @@ export const DownscalingLabPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">Downscaling Laboratory</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink">Downscaling Laboratory</h1>
           <p className="mt-1 text-xs text-muted max-w-2xl">
             Compare coarse Sentinel-5P tropospheric NO₂ column density (mol/m²) against AI-estimated
             surface NO₂ concentration (µg/m³) on a metric downscaling grid.
@@ -152,8 +152,8 @@ export const DownscalingLabPage: React.FC = () => {
 
       {/* Controls Bar */}
       <Card className="p-4">
-        <div className="grid gap-3 md:grid-cols-12 items-end">
-          <div className="md:col-span-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 items-end">
+          <div className="sm:col-span-2 lg:col-span-4">
             <label htmlFor="lab-model" className="block text-xs font-medium text-ink mb-1">
               Downscaling Model
             </label>
@@ -172,7 +172,7 @@ export const DownscalingLabPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <label htmlFor="lab-grid" className="block text-xs font-medium text-ink mb-1">
               Prediction Grid
             </label>
@@ -187,7 +187,7 @@ export const DownscalingLabPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="md:col-span-3 flex items-center gap-2">
+          <div className="lg:col-span-3 flex flex-wrap items-center gap-2">
             <Button
               variant={viewMode === 'synchronized' ? 'primary' : 'secondary'}
               size="sm"
@@ -204,7 +204,7 @@ export const DownscalingLabPage: React.FC = () => {
             </Button>
           </div>
 
-          <div className="md:col-span-3 flex items-center justify-end gap-2">
+          <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between sm:justify-end gap-2">
             <label className="flex items-center gap-1.5 text-xs text-muted cursor-pointer mr-2">
               <input
                 type="checkbox"
@@ -270,8 +270,8 @@ export const DownscalingLabPage: React.FC = () => {
       {/* Synchronized Split OR Swipe Comparison Maps */}
       {viewMode === 'synchronized' ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card className="p-3.5">
-            <div className="mb-2 flex items-center justify-between text-xs">
+          <Card className="p-3.5 min-w-0">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-xs">
               <span className="font-semibold text-ink">Original Coarse Satellite Observation</span>
               <span className="font-mono text-muted">mol/m² · ~3.5×5.5 km native</span>
             </div>
@@ -282,16 +282,16 @@ export const DownscalingLabPage: React.FC = () => {
               showHotspots={false}
               syncView={syncView}
               onViewMove={(center, zoom) => setSyncView({ center, zoom })}
-              heightClass="h-[400px]"
+              heightClass="h-[280px] sm:h-[360px] lg:h-[400px]"
             />
-            <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted">
               <span>Legend: 40 → 240 µmol/m² (Tropospheric Column)</span>
               <span>{latestSat ? new Date(latestSat.observation_time).toLocaleDateString() : 'No satellite asset'}</span>
             </div>
           </Card>
 
-          <Card className="p-3.5">
-            <div className="mb-2 flex items-center justify-between text-xs">
+          <Card className="p-3.5 min-w-0">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-xs">
               <span className="font-semibold text-ink">
                 {showUncertainty ? 'Prediction Uncertainty (80% Half-Width)' : 'AI-Estimated Fine-Grid Surface NO₂'}
               </span>
@@ -306,9 +306,9 @@ export const DownscalingLabPage: React.FC = () => {
               showHotspots={false}
               syncView={syncView}
               onViewMove={(center, zoom) => setSyncView({ center, zoom })}
-              heightClass="h-[400px]"
+              heightClass="h-[280px] sm:h-[360px] lg:h-[400px]"
             />
-            <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted">
               <span>
                 {showUncertainty
                   ? 'Legend: ±0 → ±30 µg/m³ (Quantile Interval)'
@@ -323,15 +323,15 @@ export const DownscalingLabPage: React.FC = () => {
           </Card>
         </div>
       ) : (
-        <Card className="p-4 space-y-3">
-          <div className="relative h-[430px] w-full overflow-hidden rounded-lg border border-border">
+        <Card className="p-3.5 sm:p-4 space-y-3">
+          <div className="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden rounded-lg border border-border">
             <div className="absolute inset-0">
               <MapCanvas
                 city={activeCity}
                 stations={stations}
                 rasterTileUrl={fineTileUrl}
                 showHotspots={false}
-                heightClass="h-[430px]"
+                heightClass="h-[300px] sm:h-[380px] lg:h-[430px]"
               />
             </div>
             <div
@@ -343,7 +343,7 @@ export const DownscalingLabPage: React.FC = () => {
                 stations={[]}
                 rasterTileUrl={coarseTileUrl}
                 showHotspots={false}
-                heightClass="h-[430px]"
+                heightClass="h-[300px] sm:h-[380px] lg:h-[430px]"
               />
             </div>
             <div
@@ -351,7 +351,7 @@ export const DownscalingLabPage: React.FC = () => {
               style={{ left: `${swipePct}%` }}
             />
           </div>
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 text-xs">
             <span className="text-muted">Coarse Satellite (mol/m²)</span>
             <input
               type="range"
@@ -359,7 +359,7 @@ export const DownscalingLabPage: React.FC = () => {
               max={95}
               value={swipePct}
               onChange={(e) => setSwipePct(Number(e.target.value))}
-              className="flex-1 accent-[#176B50]"
+              className="min-w-[140px] flex-1 accent-[#176B50]"
             />
             <span className="text-accent font-medium">Fine AI Grid (µg/m³)</span>
           </div>
@@ -419,10 +419,10 @@ export const DownscalingLabPage: React.FC = () => {
           {shapChart.length > 0 ? (
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shapChart} layout="vertical" margin={{ left: 30, right: 16 }}>
+                <BarChart data={shapChart} layout="vertical" margin={{ left: 4, right: 12 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-                  <XAxis type="number" tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
-                  <YAxis dataKey="feature" type="category" width={135} tick={{ fontSize: 11, fill: 'var(--color-ink)' }} />
+                  <XAxis type="number" tick={{ fontSize: 10, fill: 'var(--color-muted)' }} />
+                  <YAxis dataKey="feature" type="category" width={110} tick={{ fontSize: 10, fill: 'var(--color-ink)' }} />
                   <Tooltip />
                   <Bar dataKey="importance" fill="#176B50" radius={[0, 4, 4, 0]} />
                 </BarChart>

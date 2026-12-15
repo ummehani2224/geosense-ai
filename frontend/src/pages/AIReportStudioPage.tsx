@@ -125,8 +125,8 @@ export const AIReportStudioPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-accent" /> AI Environmental Report Studio
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-accent shrink-0" /> AI Environmental Report Studio
           </h1>
           <p className="mt-1 text-xs text-muted">
             Orchestrated by a 12-node LangGraph 6-agent pipeline combining verified observations, 10-day ML forecasts,
@@ -143,7 +143,7 @@ export const AIReportStudioPage: React.FC = () => {
 
       {/* Report Configuration Panel */}
       <Card className="p-4 space-y-4">
-        <div className="grid gap-4 md:grid-cols-5 text-xs">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 text-xs">
           <div>
             <label className="block font-medium text-muted mb-1" htmlFor="rep-city">
               City / Region
@@ -208,7 +208,7 @@ export const AIReportStudioPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-end">
+          <div className="flex items-end sm:col-span-2 lg:col-span-1">
             <Button
               className="w-full"
               size="sm"
@@ -269,7 +269,7 @@ export const AIReportStudioPage: React.FC = () => {
           ) : (reportList?.items || []).length === 0 ? (
             <p className="text-xs text-muted">No multi-agent reports generated for this city yet.</p>
           ) : (
-            <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-60 lg:max-h-[520px] overflow-y-auto pr-1">
               {reportList!.items.map((r) => (
                 <button
                   key={r.id}
@@ -293,7 +293,7 @@ export const AIReportStudioPage: React.FC = () => {
         </Card>
 
         {/* Active Report Viewer */}
-        <div className="lg:col-span-3 space-y-4">
+        <div className="lg:col-span-3 space-y-4 min-w-0">
           {!activeReport ? (
             <EmptyState
               title="Select or generate an AI environmental report"
@@ -366,8 +366,8 @@ export const AIReportStudioPage: React.FC = () => {
               {activeReport.sections.map((sec) => (
                 <Card key={sec.section_code} className="p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-accent/10 text-xs font-bold text-accent">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-accent/10 text-xs font-bold text-accent">
                         {sec.section_code}
                       </span>
                       <h3 className="font-display text-sm font-semibold text-ink">{sec.title}</h3>
@@ -382,7 +382,7 @@ export const AIReportStudioPage: React.FC = () => {
                       <RefreshCw className="h-3 w-3" /> Regenerate Narrative
                     </Button>
                   </div>
-                  <div className="text-xs text-ink leading-relaxed whitespace-pre-wrap font-sans">
+                  <div className="text-xs text-ink leading-relaxed whitespace-pre-wrap break-words font-sans">
                     {sec.content_markdown}
                   </div>
                 </Card>

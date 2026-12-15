@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { MapCanvas } from '@/components/MapCanvas';
 import { DemoBanner, EmptyState, StatusPill } from '@/components/ui/Primitives';
+import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { AIReportStudioPage } from '@/pages/AIReportStudioPage';
 import { AuthPage } from '@/pages/AuthPage';
 import { CopilotPage } from '@/pages/CopilotPage';
@@ -386,6 +387,46 @@ describe('GeoSense AI Frontend Core & Upgrade Suite', () => {
     await waitFor(() => {
       expect(screen.getByRole('dialog', { name: /Source Citation Drawer/i })).toBeInTheDocument();
       expect(screen.getByText(/World Health Organization/i)).toBeInTheDocument();
+    });
+  });
+
+  it('opens and closes the responsive mobile navigation drawer in DashboardLayout', async () => {
+    vi.spyOn(api, 'listCities').mockResolvedValue([
+      {
+        id: 1,
+        name: 'Delhi NCR',
+        state: 'Delhi',
+        country: 'India',
+        timezone: 'Asia/Kolkata',
+        center: null,
+        boundary: null,
+        bounds: null,
+        station_count: 8,
+        is_primary_region: true,
+      },
+    ]);
+    vi.spyOn(api, 'getConfigurationStatus').mockResolvedValue({
+      app_name: 'GeoSense AI',
+      environment: 'development',
+      demo_mode: false,
+      database_backend: 'sqlite_local_fallback',
+      storage_backend: 'local',
+      warnings: [],
+      services: {},
+    });
+
+    wrap(<DashboardLayout />);
+    const openBtn = screen.getByRole('button', { name: /Open navigation menu/i });
+    fireEvent.click(openBtn);
+
+    const dialog = await screen.findByRole('dialog', { name: /Navigation menu/i });
+    expect(dialog).toBeInTheDocument();
+
+    const closeBtn = screen.getByRole('button', { name: /Close navigation menu/i });
+    fireEvent.click(closeBtn);
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: /Navigation menu/i })).not.toBeInTheDocument();
     });
   });
 });
