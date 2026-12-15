@@ -1,8 +1,11 @@
 from contextlib import asynccontextmanager
+import logging
+import threading
 import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import func, select
 
 from app.api import (
     ai_reports,
@@ -21,19 +24,83 @@ from app.api import (
     system,
 )
 from app.core.config import get_settings
-from app.core.database import Base, engine
+from app.core.database import Base, SessionLocal, engine
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 import app.models  # noqa: F401
+from app.models import City, KnowledgeDocument, MLModel
+
+logger = logging.getLogger(__name__)
+
+
+def _bootstrap_demo_background() -> None:
+    """Idempotently seed demo data, RAG knowledge base, and initial ML models on fresh cloud deploys (e.g. Render)."""
+    db = SessionLocal()
+    try:
+        city_count = int(db.scalar(select(func.count(City.id))) or 0)
+        if city_count == 0:
+            from app.services.sample_data import seed_demonstration_data
+
+            logger.info("AUTO_BOOTSTRAP_DEMO: Seeding demonstration cities, stations, and observations...")
+            seed_demonstration_data(db, include_demo_users=True)
+
+        kb_count = int(db.scalar(select(func.count(KnowledgeDocument.id))) or 0)
+        if kb_count == 0:
+            from app.rag.ingestion import seed_default_knowledge_base
+
+            logger.info("AUTO_BOOTSTRAP_DEMO: Indexing curated public environmental RAG knowledge base...")
+            seed_default_knowledge_base(db)
+
+        model_count = int(db.scalar(select(func.count(MLModel.id))) or 0)
+        if model_count == 0:
+            from app.ml.forecast_10day import train_all_supported_pollutants_for_city
+            from app.models import JobStatus, ProcessingJob
+            from app.services.jobs import execute_downscaling_job, execute_training_job
+
+            cities = list(db.scalars(select(City).order_by(City.id.asc())).all())
+            for city in cities:
+                logger.info("AUTO_BOOTSTRAP_DEMO: Training 10-day forecasting models for %s...", city.name)
+                train_all_supported_pollutants_for_city(db, city_id=city.id, pollutants=["NO2", "PM2.5", "PM10"])
+
+            if cities:
+                delhi = next((c for c in cities if "delhi" in c.name.lower()), cities[0])
+                tr_job = ProcessingJob(
+                    job_type="ml_training",
+                    status=JobStatus.PENDING.value,
+                    progress=0,
+                    parameters={"city_id": delhi.id, "pollutant": "NO2", "include_forecasting": False},
+                )
+                db.add(tr_job)
+                db.commit()
+                db.refresh(tr_job)
+                execute_training_job(tr_job.id)
+
+                ds_job = ProcessingJob(
+                    job_type="downscaling",
+                    status=JobStatus.PENDING.value,
+                    progress=0,
+                    parameters={"city_id": delhi.id, "pollutant": "NO2", "grid_resolution": 500},
+                )
+                db.add(ds_job)
+                db.commit()
+                db.refresh(ds_job)
+                execute_downscaling_job(ds_job.id)
+            logger.info("AUTO_BOOTSTRAP_DEMO: Initial demo bootstrap complete.")
+    except Exception as exc:
+        logger.warning("AUTO_BOOTSTRAP_DEMO encountered a non-fatal error: %s", exc)
+    finally:
+        db.close()
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     settings = get_settings()
     configure_logging(settings.LOG_LEVEL)
-    # Ensure tables exist in local SQLite dev/test; PostgreSQL uses Alembic migrations in production
+    # Ensure tables exist in local SQLite dev/test or ephemeral cloud deploys; PostgreSQL uses Alembic migrations
     if not settings.is_postgres:
         Base.metadata.create_all(bind=engine)
+    if settings.AUTO_BOOTSTRAP_DEMO and settings.DEMO_MODE and settings.APP_ENV != "test":
+        threading.Thread(target=_bootstrap_demo_background, name="geosense-demo-bootstrap", daemon=True).start()
     yield
 
 
@@ -55,6 +122,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
+        allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-CSRF-Token", "X-Request-ID"],

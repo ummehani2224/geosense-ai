@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: geosense-ai-backend
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/render.Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    autoDeploy: true
+    healthCheckPath: /api/v1/system/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./geosense_dev.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: HEALTH_DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: AUTO_BOOTSTRAP_DEMO
+        value: "true"
+      - key: OPEN_METEO_ENABLED
+        value: "true"
+      - key: GROQ_ENABLED
+        value: "false"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: ../data/chroma
+      - key: LOCAL_STORAGE_PATH
+        value: ./storage
+      - key: MODEL_ARTIFACT_PATH
+        value: ../ml/artifacts
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
